@@ -1,0 +1,19 @@
+﻿@model IntegrationUser
+@{
+    ViewData["Title"] = "Random Users";
+}
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>FirstName</th><th>LastName</th><th>MaidenName</th><th>Email</th><th>UserName</th></tr>
+    </thead>
+    <tbody>
+
+            <tr>
+            <td>@Model.FirstName</td>
+            <td>@Model.LastName</td>
+            <td>@Model.MaidenName</td>
+            <td>@Model.Email</td>
+            <td>@Model.Username</td>
+            </tr>
+    </tbody>
+</table>

@@ -13,13 +13,22 @@ namespace ProductStore.Controllers;
 public class AccountController : Controller
 {
     private readonly AppDbContext _db;
+    private readonly IHttpClientFactory _factory;
     private readonly PasswordHasher<User> _hasher = new PasswordHasher<User>();
 
-    public AccountController(AppDbContext db)
+    public AccountController(AppDbContext db, IHttpClientFactory factory)
     {
         _db = db;
+        _factory = factory;
     }
-
+    public async Task<IActionResult> Users(int id = 1)
+    {
+        var client = _factory.CreateClient();
+        var users = await client.GetFromJsonAsync<IntegrationUser>(
+            $"https://dummyjson.com/users/{id}"
+            );
+        return View(users);
+    }
     public IActionResult Register()
     {
         return View(new RegisterViewModel());

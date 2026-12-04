@@ -7,6 +7,6 @@ public class User
     public string Email { get; set; } = "";
     public string PasswordHash { get; set; } = "";
     public string Role { get; set; } = "User";
-    public int age { get; set; } =20
+    public int age { get; set; } = 20;
     public string Gender { get; set; } = "Male";
 }
